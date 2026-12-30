@@ -1,0 +1,16 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Editors
+.idea/
+.vscode/
+
+# Videos downloaded and cut by Dataset/getVideos.py
+Dataset/Videos/
+Dataset/Edited_Videos/

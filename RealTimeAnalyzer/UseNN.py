@@ -1,11 +1,16 @@
 # The code in this file is adapted from a pytorch tutorial by codemy
 
+import os
+
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
 import pandas as pd
 import numpy as np
 from sklearn.model_selection import train_test_split
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(HERE)
 
 
 class Model(nn.Module):
@@ -30,7 +35,7 @@ class User():
     def __init__(self):
         # Load saved model
         self.model = Model()
-        self.model.load_state_dict(torch.load('/Users/jasper/Desktop/ATFinal/AT-Final-Project/PytorchML/model.pt'))
+        self.model.load_state_dict(torch.load(os.path.join(REPO, 'PytorchML', 'model.pt')))
 
     def use(self, x_values):
         # torch.no_grad basically ignores back propagation

@@ -1,7 +1,11 @@
 # Script to test media pipe's pose detection
 
+import os
+
 import cv2 as cv
 import mediapipe as mp
+
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 class PoseDetector:
@@ -37,7 +41,7 @@ class PoseDetector:
         cv.destroyAllWindows()
 
     def drawFigure(self):
-        canvas = cv.imread("/Users/jasper/Desktop/ATFinal/AT-Final-Project/canvasBlk.avif")
+        canvas = cv.imread(os.path.join(REPO, "CV-Mediapipe-Testing", "canvasBlk.avif"))
         results = self.getPts()
         if results.pose_landmarks:
             self.mpDraw.draw_landmarks(canvas, results.pose_landmarks, self.mpPose.POSE_CONNECTIONS)

@@ -3,6 +3,8 @@ import os
 import mediapipe as mp
 import numpy as np
 
+HERE = os.path.dirname(os.path.abspath(__file__))
+
 
 def getPts(frame):
     mpDraw = mp.solutions.drawing_utils
@@ -48,7 +50,7 @@ def getAngles(frame):
         26 - 28 - 32 - right
   '''
     if landmarks:
-        with open("angles.txt", "r") as angleReference:
+        with open(os.path.join(HERE, "angles.txt"), "r") as angleReference:
             anglesLines = angleReference.readlines()
         i = 0
         for line in anglesLines:
@@ -75,15 +77,12 @@ def getAngles(frame):
 
 def makeData():
     # Receive the paths of each video
-    currPath = os.getcwd()
-    vidPath = os.path.join(currPath, "Edited_Videos")
-    fileNames = os.listdir(vidPath)
+    vidPath = os.path.join(HERE, "Edited_Videos")
+    fileNames = [name for name in os.listdir(vidPath) if not name.startswith(".")]
     print(fileNames)
     paths = []
     for filename in fileNames:
         paths.append(os.path.join(vidPath, filename))
-    # Remove the file .ds store
-    paths.remove(os.path.join(vidPath, ".DS_Store"))
     # Capture Each video
     for i, vid in enumerate(paths):
         capture = cv.VideoCapture(vid)
@@ -101,7 +100,7 @@ def makeData():
                 # Get the body angles
                 angles = getAngles(frame)
                 # Write the data to the csv
-                with open("squatData.csv", "a") as data:
+                with open(os.path.join(HERE, "squatData.csv"), "a") as data:
                     data.write(str(i) + "," + str(currFrame) + ",")
                     for angle in angles:
                         data.write(str(angle) + ",")

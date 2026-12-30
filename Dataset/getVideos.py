@@ -2,15 +2,17 @@ import yt_dlp as ydl
 import cv2 as cv
 import os
 
+HERE = os.path.dirname(os.path.abspath(__file__))
+
 def downloadOrig():
     # Open the links file
-    with open("links2.txt", "r") as theLinks:
+    with open(os.path.join(HERE, "links2.txt"), "r") as theLinks:
         links = theLinks.read().split("\n")
 
     # Configuring ydl options
     ydl_opts = {
         'format': 'bestvideo[height<=720]',
-        'outtmpl': '/Users/jasper/Desktop/ATFinal/AT-Final-Project/Dataset/Videos/%(id)s.%(ext)s'
+        'outtmpl': os.path.join(HERE, 'Videos', '%(id)s.%(ext)s')
     }
 
     # download each video
@@ -18,18 +20,19 @@ def downloadOrig():
         yd.download(links)
 
 def getDict():
-    with open("links2.txt", "r") as links:
+    with open(os.path.join(HERE, "links2.txt"), "r") as links:
         keys = links.read().split("\n")
-    with open("times.txt", "r") as times:
+    with open(os.path.join(HERE, "times.txt"), "r") as times:
         values = times.read().split("\n")
     return dict(zip(keys, values))
 
 
 def alterVids():
     # Alters the videos to decrease frame rate and cut to specified time
-    path = "/Users/jasper/Desktop/ATFinal/AT-Final-Project/Dataset/Videos"
-    pathOut = "/Users/jasper/Desktop/ATFinal/AT-Final-Project/Dataset/Edited_Videos"
-    fileNames = os.listdir(path)
+    path = os.path.join(HERE, "Videos")
+    pathOut = os.path.join(HERE, "Edited_Videos")
+    os.makedirs(pathOut, exist_ok=True)
+    fileNames = [name for name in os.listdir(path) if not name.startswith(".")]
     paths = []
     # for filename in fileNames:
     #     paths.append(os.path.join(path, filename))
@@ -89,6 +92,7 @@ def alterVids():
 
 
 if __name__ == "__main__":
+    downloadOrig()
     alterVids()
 
 

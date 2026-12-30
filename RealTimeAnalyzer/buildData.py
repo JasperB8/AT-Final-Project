@@ -4,13 +4,15 @@ import mediapipe as mp
 import numpy as np
 import time
 
+HERE = os.path.dirname(os.path.abspath(__file__))
+
 class AngleAnalyzer:
     mpDraw = mp.solutions.drawing_utils
     mpPose = mp.solutions.pose
     pose = mpPose.Pose(model_complexity=0)
 
     def getCombos(self):
-        with open("angles.txt", "r") as angleReference:
+        with open(os.path.join(HERE, "angles.txt"), "r") as angleReference:
             anglesLines = angleReference.readlines()
         combos = []
         for line in anglesLines:

@@ -1,11 +1,16 @@
 # The code in this file is adapted from a pytorch tutorial by codemy
 
+import os
+
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
 import pandas as pd
 import numpy as np
 from sklearn.model_selection import train_test_split
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(HERE)
 
 
 class Model(nn.Module):
@@ -34,7 +39,7 @@ class Trainer():
         # Create an instance of model
         model = Model()
         # Read the dataset and drop columns that are not needed
-        df = pd.read_csv("/Users/jasper/Desktop/ATFinal/AT-Final-Project/Dataset/squatData.csv")
+        df = pd.read_csv(os.path.join(REPO, "Dataset", "squatData.csv"))
         df.drop('VideoNum', axis=1, inplace=True)
         df.drop('Frame', axis=1, inplace=True)
         df.drop('ElbowL', axis=1, inplace=True)
@@ -85,7 +90,7 @@ class Trainer():
             optimizer.step()
 
         # Save nn model to be used later
-        torch.save(model.state_dict(), 'model.pt')
+        torch.save(model.state_dict(), os.path.join(HERE, 'model.pt'))
 
         # Return the x and y test values, so they can be used for testing in the next func
         return [X_test, Y_test]
@@ -94,7 +99,7 @@ class Trainer():
     def test(self, testValues):
         # Load saved model
         model = Model()
-        model.load_state_dict(torch.load('model.pt'))
+        model.load_state_dict(torch.load(os.path.join(HERE, 'model.pt')))
         correct = 0
         X_test = testValues[0]
         Y_test = testValues[1]
