@@ -2,6 +2,10 @@
 
 A real-time squat form checker. It watches you through a webcam, measures your joint angles, and colors the skeleton drawn over your body green for good form or red for bad form.
 
+![Pose tracking during two squats](demo.gif)
+
+*Early test of the pose tracking. The finished version colors the skeleton green or red.*
+
 I built this in spring 2025 as my final project for a high school computer science class.
 
 ## How it works
